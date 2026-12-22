@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Quiz</title>
+<style>
+body{font-family:Arial;background:linear-gradient(purple,pink,orange);display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.navbar{position:fixed;top:0;left:0;width:100%;background:white;display:flex;justify-content:space-between;align-items:center;padding:8px 15px;box-sizing:border-box}
+.profile{display:flex;align-items:center;gap:10px}
+.profile img{width:45px;height:45px;border-radius:50%;border:3px solid pink}
+.profile b{font-size:18px}
+.icons{font-size:24px}
+.box{background:white;width:400px;padding:20px;border-radius:20px;text-align:center;margin-top:60px}
+.option{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:2px solid purple;background:#f3e8ff;font-size:16px;cursor:pointer}
+.option:hover{background:pink}
+#next{width:100%;padding:12px;margin-top:10px;border:none;border-radius:12px;background:purple;color:white;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="profile">
+    <img src="https://i.pravatar.cc/100?img=47">
+    <b>Aya</b>
+  </div>
+  <div class="icons">❤️ 💬</div>
+</div>
+
+<div class="box">
+  <p><span id="qnum">Q: 1/4</span></p>
+  <h1>🎯 My Quiz</h1>
+  <p><b>⭐ Score: <span id="score">0</span>/4</b></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <button id="next" onclick="nextQ()">Next ➜</button>
+</div>
+
+<script>
+let quiz = [
+  ["What is the capital of Morocco?", "Fes", "Rabat", "Casablanca", "Marrakech", 2],
+  ["2 + 2 = ?", "3", "4", "5", "6", 2],
+  ["Which colour is the sky?", "Green", "Red", "Blue", "Black", 3],
+  ["How many days are in a week?", "5", "6", "7", "8", 3]
+];
+let current = 0;
+let score = 0;
+let locked = false;
+
+function show(){
+  locked = false;
+  document.getElementById("qnum").innerHTML = "Q: " + (current+1) + "/4";
+  document.getElementById("score").innerHTML = score;
+  document.getElementById("question").innerHTML = quiz[current][0];
+  document.getElementById("options").innerHTML =
+    '<button class="option" onclick="check(1,this)">A. ' + quiz[current][1] + '</button>' +
+    '<button class="option" onclick="check(2,this)">B. ' + quiz[current][2] + '</button>' +
+    '<button class="option" onclick="check(3,this)">C. ' + quiz[current][3] + '</button>' +
+    '<button class="option" onclick="check(4,this)">D. ' + quiz[current][4] + '</button>';
+}
+function check(answer, btn){
+  if(locked) return;
+  locked = true;
+  if(answer == quiz[current][5]){ btn.style.background = "lightgreen"; score++; }
+  else{ btn.style.background = "lightcoral"; }
+  document.getElementById("score").innerHTML = score;
+}
+function nextQ(){
+  current++;
+  if(current < 4){ show(); }
+  else{
+    document.getElementById("question").innerHTML = "🎉 Finished! Score: " + score + "/4";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("next").innerHTML = "🔄 Play Again";
+    document.getElementById("next").onclick = restart;
+  }
+}
+function restart(){
+  current = 0;
+  score = 0;
+  document.getElementById("next").innerHTML = "Next ➜";
+  document.getElementById("next").onclick = nextQ;
+  show();
+}
+show();
+</script>
+</body>
+</html>
